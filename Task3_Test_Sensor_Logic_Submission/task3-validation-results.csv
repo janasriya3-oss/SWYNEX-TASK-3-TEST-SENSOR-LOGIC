@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,"Normal sample (SAMPLE-0001: value 42, threshold 60)",Record passes required-field/type/range checks; value is within threshold,No validation errors; logic_result=WITHIN_THRESHOLD,PASS,task3-working-output.csv row SAMPLE-0001; value=42 <= threshold=60
+T02,Empty/missing input (0 records),Validator reports empty input / no samples; does not fabricate or fill data,0 records supplied; empty-input condition detected,PASS,Test executed using empty dataframe with the six documented columns
+T03,Constraint violation (synthetic value=125),Validator flags value outside documented test range 0..100,Row 1: value outside documented test range 0..100,PASS,Synthetic test record based on SAMPLE-0001; value changed to 125 for test only
